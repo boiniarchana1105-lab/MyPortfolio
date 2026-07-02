@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boini Archana | Professional Portfolio</title>
+    
+    <!-- Modern Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+            --secondary: #ec4899;
+            --accent: #0d9488;
+            --accent-blue: #0284c7;
+            --bg-dark: #f8fafc; /* White slate light background */
+            --bg-card: rgba(255, 255, 255, 0.75);
+            --bg-navbar: rgba(248, 250, 252, 0.85);
+            --text-primary: #0f172a; /* Slate 900 */
+            --text-secondary: #475569; /* Slate 600 */
+            --border: rgba(15, 23, 42, 0.08);
+            --border-hover: rgba(139, 92, 246, 0.4);
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background Animated Glows (Pastel versions) */
+        .glow-bg {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+            top: -200px;
+            left: -200px;
+            z-index: -1;
+            animation: floatGlow 15s ease-in-out infinite alternate;
+        }
+
+        .glow-bg-2 {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(13, 148, 136, 0.07) 0%, rgba(255, 255, 255, 0) 70%);
+            bottom: -150px;
+            right: -100px;
+            z-index: -1;
+            animation: floatGlow 18s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes floatGlow {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(60px, 40px) scale(1.1);
+            }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(245, 243, 255, 0.95));
+            border-bottom: 1px solid var(--border);
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent-blue), var(--primary));
+            background-size: 300% 300%;
+            z-index: -1;
+            opacity: 0.04;
+            animation: gradientFlow 10s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header h1 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            background: linear-gradient(45deg, #0f172a, var(--primary), var(--secondary));
+            background-size: 200% auto;
+            -webkit-background-cliPZ: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 6s linear infinite;
+        }
+
+        @keyframes textShine {
+            to { background-position: 200% center; }
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* Sticky Glassmorphic Navbar */
+        nav {
+            background: var(--bg-navbar);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        nav a {
+            text-decoration: none;
+            margin: 0 15px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 70px 20px 50px 20px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .profile-container {
+            position: relative;
+            width: 190px;
+            height: 190px;
+            margin: 0 auto 25px auto;
+        }
+
+        .profile-glow {
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            width: 198px;
+            height: 198px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            z-index: -1;
+            animation: spinRing 6s linear infinite;
+            filter: blur(5px);
+            opacity: 0.7;
+        }
+
+        .profile {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--bg-dark);
+            object-fit: cover;
+            display: block;
+            position: relative;
+            background: #e2e8f0;
+        }
+
+        @keyframes spinRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #0f172a 30%, #334155 70%, var(--primary));
+             background-clip: text;
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto;
+            font-weight: 500;
+        }
+
+        /* Sections formatting */
+        section {
+            padding: 50px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .title {
+            font-family: var(--font-heading);
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            position: relative;
+            letter-spacing: 0.5px;
+            color: #0f172a;
+        }
+
+        .title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            margin: 8px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .about-text {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: justify;
+            max-width: 850px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .about-text:hover {
+            border-color: var(--border-hover);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.08);
+        }
+
+        /* Technical Skills Card Grid */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.02) 0%, rgba(13, 148, 136, 0.02) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-hover);
+            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.1);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .card h3 i {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+             background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Pill Skills Layout */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        .skills-list li {
+            background: rgba(15, 23, 42, 0.03);
+            border: 1px solid rgba(15, 23, 42, 0.05);
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .skills-list li:hover {
+            background: rgba(139, 92, 246, 0.08);
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* Timelines / Horizontal card lists for Education/Certifications */
+        .list-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            padding: 20px 25px;
+            border-radius: 18px;
+            margin-bottom: 18px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(15, 23, 42, 0.02);
+        }
+
+        .list-card:hover {
+            border-color: var(--border-hover);
+            transform: translateX(4px);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.08);
+        }
+
+        .list-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .list-title {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .list-subtitle {
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .list-meta {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .badge {
+            background: rgba(13, 148, 136, 0.08);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 1px solid rgba(13, 148, 136, 0.2);
+            white-space: nowrap;
+        }
+
+        /* Certifications Badges custom alignment */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .cert-item {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            padding: 15px 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(15, 23, 42, 0.02);
+        }
+
+        .cert-item:hover {
+            border-color: var(--border-hover);
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.08);
+        }
+
+        .cert-item i {
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .cert-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: 18px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.03);
+        }
+
+        .contact-card i {
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+             background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.3s;
+        }
+
+        .contact-card span {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #0f172a;
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .contact-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.12);
+        }
+
+        .contact-card:hover i {
+            transform: scale(1.15);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            background: rgba(248, 250, 252, 0.95);
+            padding: 25px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 50px;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            nav a {
+                margin: 0 8px;
+                font-size: 0.85rem;
+            }
+            section {
+                padding: 35px 15px;
+            }
+            .list-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .badge {
+                align-self: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Glowing Background blobs -->
+    <div class="glow-bg"></div>
+    <div class="glow-bg-2"></div>
+
+    <header>
+        <h1>MY PORTFOLIO</h1>
+        <p>Computer Science Engineering Student | AI Enthusiast | Web Developer</p>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="hero">
+        <div class="profile-container">
+            <div class="profile-glow"></div>
+            <img src="archupic.jpeg" class="profile" alt="Boini Archana Profile Pic">
+        </div>
+        <h1>Boini Archana</h1>
+        <p>Aspiring Software Developer passionate about Web Development, Artificial Intelligence, and Emerging Technologies.</p>
+    </div>
+
+    <section id="about">
+        <h2 class="title">Professional Summary</h2>
+        <div class="about-text">
+            <p>
+                Motivated Computer Science & Engineering student with a strong foundation in Web Development and AI technologies. Skilled in creating responsive web interfaces using HTML5, CSS3, and JavaScript. Interested in AI engineering, prompt design, and real-world software applications.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="title">Technical Skills</h2>
+        <div class="card-container">
+
+            <div class="card">
+                <h3><i class="fas fa-terminal"></i> Programming</h3>
+                <p>Foundations in core engineering languages and object-oriented paradigms.</p>
+                <ul class="skills-list">
+                    <li><i class="fab fa-c"></i> C Lang</li>
+                    <li><i class="fab fa-java"></i> Java</li>
+                    <li><i class="fab fa-python"></i> Python</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-laptop-code"></i> Web Development</h3>
+                <p>Building responsive, user-friendly layouts and structured web pages.</p>
+                <ul class="skills-list">
+                    <li><i class="fab fa-html5"></i> HTML5</li>
+                    <li><i class="fab fa-css3-alt"></i> CSS3</li>
+                    <li><i class="fab fa-js"></i> JavaScript</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-robot"></i> Tools & AI</h3>
+                <p>Leveraging tools, version control, and GenAI to optimize workflows.</p>
+                <ul class="skills-list">
+                    <li><i class="fab fa-git-alt"></i> Git & GitHub</li>
+                    <li><i class="fas fa-code"></i> VS Code</li>
+                    <li><i class="fas fa-microchip"></i> Prompt Eng.</li>
+                    <li><i class="fas fa-brain"></i> GenAI</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="title">Projects</h2>
+        <div class="card-container">
+
+            <div class="card">
+                <h3><i class="fas fa-brain"></i> Ground Hole Detection</h3>
+                <p>
+                    Developing an AI-based computer vision surveillance system to identify and classify potholes and ground holes in real-time using Deep Learning models to improve road safety.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-share-nodes"></i> Study Share App</h3>
+                <p>
+                    Designing and implementing a collaborative student-sharing web application enabling peer groups to share notes, research papers, and exam preparation documents instantly.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-file-invoice"></i> Resume Builder</h3>
+                <p>
+                    Created an intuitive browser application that takes user inputs and dynamically formats and builds professional resume documents ready to download.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="title">Education</h2>
+        
+        <div class="list-card">
+            <div class="list-info">
+                <span class="list-title">B.Tech in Computer Science & Engineering</span>
+                <span class="list-subtitle">Indur Institute of Engineering and Technology</span>
+            </div>
+            <span class="badge">Expected Graduation: 2027</span>
+        </div>
+
+        <div class="list-card">
+            <div class="list-info">
+                <span class="list-title">Intermediate (M.P.C)</span>
+                <span class="list-subtitle">Masterminds Junior College</span>
+            </div>
+            <span class="badge">Completed</span>
+        </div>
+
+        <div class="list-card">
+            <div class="list-info">
+                <span class="list-title">Secondary School Certificate (SSC)</span>
+                <span class="list-subtitle">Board of Secondary Education</span>
+            </div>
+            <span class="badge">Completed</span>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <h2 class="title">Certifications</h2>
+        
+        <div class="cert-grid">
+            <div class="cert-item">
+                <i class="fas fa-hands-helping"></i>
+                <span class="cert-text">Smile Foundation Volunteer</span>
+            </div>
+            
+            <div class="cert-item">
+                <i class="fas fa-award"></i>
+                <span class="cert-text">Life Skills Contest Winner – SUMEDHA</span>
+            </div>
+            
+            <div class="cert-item">
+                <i class="fas fa-laptop-code"></i>
+                <span class="cert-text">PGDCA Certification – VEDAS Solutions</span>
+            </div>
+            
+            <div class="cert-item">
+                <i class="fas fa-trophy"></i>
+                <span class="cert-text">Smart India Hackathon AICTE 2025</span>
+            </div>
+            
+            <div class="cert-item">
+                <i class="fas fa-certificate"></i>
+                <span class="cert-text">Cisco HTML Essentials Certificate</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="title">Contact Me</h2>
+        <div class="contact-container">
+            
+            <a href="mailto:boiniarchana1105@gmail.com" class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <span>Email</span>
+                <p>boiniarchana1105@gmail.com</p>
+            </a>
+
+            <a href="https://linkedin.com/in/boini-archana" target="_blank" class="contact-card">
+                <i class="fab fa-linkedin"></i>
+                <span>LinkedIn</span>
+                <p>linkedin.com/in/boini-archana</p>
+            </a>
+
+            <a href="https://github.com/boiniarchana1105-lab" target="_blank" class="contact-card">
+                <i class="fab fa-github"></i>
+                <span>GitHub</span>
+                <p>github.com/boiniarchana1105-lab</p>
+            </a>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Boini Archana | Portfolio. Redesigned with Antigravity AI.</p>
+    </footer>
+
+</body>
+
+</html>
